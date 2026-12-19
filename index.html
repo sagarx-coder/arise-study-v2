@@ -1,234 +1,506 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050515">
 <title>ARISE STUDY</title>
 <style>
-:root{--bg:#050515;--surface:#12152f;--surface2:#1a1d3a;--gold:#ffd700;--purple:#a855f7;--muted:#aaa}
-*{box-sizing:border-box}
-body{background:var(--bg);color:#fff;font-family:system-ui,Arial,sans-serif;margin:0;min-height:100vh}
-.top{background:#0a0a1f;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #252545}
-.logo{font-size:22px;font-weight:900}.logo span{color:var(--gold)}
-.main{padding:42px 16px 24px;text-align:center;max-width:1100px;margin:auto}
-.login,.panel,.box{background:#151838;border:1px solid #444;border-radius:16px;padding:20px}
-.login{max-width:440px;margin:20px auto}
-input{display:block;padding:12px;border-radius:10px;background:#222;color:#fff;border:1px solid #555;width:100%;margin:8px 0;font-size:16px}
-.btn,.btn2{padding:12px;border:0;border-radius:10px;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
-.btn{background:var(--purple);color:#fff}.btn2{background:var(--gold);color:#000}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.card{background:var(--surface);border:2px solid #333;border-radius:16px;padding:18px 8px;cursor:pointer;color:white}
-.card:hover,.moonCard:hover{border-color:var(--purple)}
-.panel{display:none;max-width:1000px;margin:0 auto 20px}
-.moons{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.moonCard{background:var(--surface2);border-radius:14px;padding:16px;border:1px solid #333;margin:8px 0}
-.prog{height:9px;background:#222;border-radius:20px;overflow:hidden;margin:8px 0}
-.prog i{display:block;height:100%;background:var(--gold);transition:width .2s}
-.ch{background:#222;border-radius:10px;padding:11px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
-.ch button{background:var(--gold);border:0;padding:8px 11px;border-radius:20px;font-weight:800;cursor:pointer;white-space:nowrap}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;display:none;padding:16px;overflow:auto}
-.modal.show{display:block}
-.box{max-width:560px;margin:20px auto}
-.opt{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #555;background:#222;color:#fff;cursor:pointer;font-size:15px}
-.opt.sel{border-color:var(--gold);background:#3a2f00}
-.muted{color:var(--muted)}.stats{line-height:1.8}
-a.pdf{background:#22c55e;color:#000;padding:11px 16px;border-radius:10px;font-weight:800;text-decoration:none;display:inline-block;margin:8px}
-.secondary{background:#333;color:white;border:1px solid #555;border-radius:9px;padding:9px 12px;cursor:pointer}
-footer{text-align:center;color:#666;padding:18px}
-@media(min-width:650px){.stars{grid-template-columns:repeat(4,1fr)}.main{padding-top:55px}}
-@media(max-width:380px){.stars{gap:7px}.card{padding:14px 4px;font-size:13px}.ch{font-size:13px}}
+body{
+background:#050515;
+color:#fff;
+font-family:sans-serif;
+margin:0;
+}
+.top{
+background:#0a0a1f;
+padding:13px;
+display:flex;
+justify-content:space-between;
+}
+.logo{
+font-size:22px;
+font-weight:900;
+}
+.logo span{
+color:#FFD700;
+}
+.btn{
+background:#A855F7;
+color:#fff;
+padding:12px;
+border:none;
+border-radius:10px;
+font-weight:700;
+width:100%;
+cursor:pointer;
+}
+.btn2{
+background:#FFD700;
+color:#000;
+padding:12px;
+border:none;
+border-radius:10px;
+font-weight:800;
+width:100%;
+cursor:pointer;
+}
+.main{
+padding:80px 16px 20px;
+text-align:center;
+max-width:1200px;
+margin:auto;
+}
+.stars{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin:18px 0;
+}
+.card{
+background:#12152f;
+border:2px solid #333;
+border-radius:16px;
+padding:15px 8px;
+cursor:pointer;
+}
+.panel{
+background:#0f1228;
+border:1px solid #333;
+border-radius:16px;
+padding:18px;
+margin:0 16px 20px;
+display:none;
+}
+.moonCard{
+background:#1a1d3a;
+border-radius:14px;
+padding:16px;
+border:1px solid #333;
+margin:8px 0;
+}
+.prog{
+height:9px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin:8px 0;
+}
+.prog i{
+display:block;
+height:100%;
+background:#FFD700;
+}
+.ch{
+background:#222;
+border-radius:10px;
+padding:11px;
+margin:6px 0;
+display:flex;
+justify-content:space-between;
+}
+.ch button{
+background:#FFD700;
+border:none;
+padding:7px 11px;
+border-radius:20px;
+font-weight:800;
+cursor:pointer;
+}
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+z-index:50;
+display:none;
+padding:16px;
+}
+.modal.show{
+display:block;
+}
+.box{
+background:#151838;
+border:1px solid #444;
+border-radius:16px;
+padding:20px;
+max-width:560px;
+margin:20px auto;
+}
+.opt{
+display:block;
+width:100%;
+text-align:left;
+padding:11px;
+margin:6px 0;
+border-radius:10px;
+border:1px solid #444;
+background:#222;
+color:#fff;
+cursor:pointer;
+}
+.opt.sel{
+border-color:#FFD700;
+background:#3a2f00;
+}
+input{
+padding:12px;
+border-radius:10px;
+background:#222;
+color:#fff;
+width:100%;
+margin:6px 0;
+}
+.login{
+background:#151838;
+border:1px solid #444;
+border-radius:16px;
+padding:22px;
+max-width:440px;
+margin:20px auto;
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="logo">ARISE<span>★</span> STUDY</div><div id="userTop">Guest</div></header>
-
-<section id="loginScreen" class="main">
- <div class="login">
-  <div style="font-size:46px">⭐</div><h2>Welcome to ARISE STUDY</h2>
-  <p class="muted">12 Taare = Class 1 to 12</p>
-  <p style="color:var(--gold)">20 MCQ me 15 sahi = PASS</p>
-  <input id="uName" maxlength="40" placeholder="Apna naam" autocomplete="name">
-  <button class="btn" id="loginBtn">Demo Login</button>
-  <p class="muted" style="font-size:12px">Google sign-in is not connected in this offline demo. Use Demo Login.</p>
- </div>
-</section>
-
-<section id="homeScreen" class="main" style="display:none">
- <h1>12 Stars</h1><p>👤 <b id="uDisplay"></b></p>
- <p class="stats">⭐ <b id="totalStars">0</b> &nbsp;| 🌙 <b id="moonPct">0%</b> &nbsp;| 📄 <b id="pdfCount">0</b></p>
- <p class="muted">Choose a class to explore subjects and chapters.</p>
- <div class="stars" id="classGrid"></div>
- <button class="secondary" id="resetBtn">Reset my saved progress</button>
-</section>
-
-<section class="panel" id="panel">
- <button class="secondary" id="backBtn">← Classes</button>
- <h2 id="panelTitle"></h2>
- <div id="moons" class="moons"></div>
- <div id="chapters"></div>
-</section>
-
-<div class="modal" id="mcqModal" role="dialog" aria-modal="true" aria-labelledby="mcqQ">
- <div class="box">
-  <h2>MCQ Test - 20 Questions</h2><p><span id="mcqSub"></span> | Pass = 15/20</p>
-  <p><b id="scoreLive">Score: 0</b> &nbsp; <span id="questionCount"></span></p>
-  <div class="prog"><i id="testProg" style="width:0%"></i></div>
-  <h3 id="mcqQ"></h3><div id="opts"></div>
-  <button class="btn2" id="nextBtn">Next</button><p id="mcqMsg" aria-live="polite"></p>
-  <button class="secondary" id="quitBtn">Exit test</button>
- </div>
+<div class="top">
+<div class="logo">ARISE<span>★</span> STUDY</div>
+<div id="userTop">Guest</div>
 </div>
-
-<div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
- <div class="box" style="text-align:center">
-  <h2 id="resTitle"></h2><p id="resText"></p><div id="pdfArea"></div>
-  <button class="btn" id="continueBtn">Continue</button>
- </div>
+<div id="loginScreen" class="main">
+<div class="login">
+<div style="font-size:46px">⭐</div>
+<h2>Welcome to ARISE STUDY</h2>
+<p style="color:#aaa">12 Taare = Class 1 to 12</p>
+<p style="color:#FFD700">20 MCQ me 15 sahi = PASS</p>
+<input id="uName" placeholder="Apna Naam">
+<button class="btn" onclick="doLogin()">Demo Login</button>
+<br><br>
+<button class="btn" style="background:#fff;color:#000" onclick="doLogin()">Google Login</button>
 </div>
-<footer>ARISE STUDY | Learn • Practice • Rise</footer>
-
+</div>
+<div id="homeScreen" class="main" style="display:none">
+<h1>12 Stars</h1>
+<p>👤 <b id="uDisplay">Sagar</b></p>
+<p>⭐ <b id="totalStars">0</b> | 🌙 <b id="moonPct">0%</b> | 📄 <b id="pdfCount">0</b></p>
+<div class="stars">
+<div class="card" onclick="openClass(1)"><b>Class 1</b></div>
+<div class="card" onclick="openClass(2)"><b>Class 2</b></div>
+<div class="card" onclick="openClass(3)"><b>Class 3</b></div>
+<div class="card" onclick="openClass(4)"><b>Class 4</b></div>
+<div class="card" onclick="openClass(5)"><b>Class 5</b></div>
+<div class="card" onclick="openClass(6)"><b>Class 6</b></div>
+<div class="card" onclick="openClass(7)"><b>Class 7</b></div>
+<div class="card" onclick="openClass(8)"><b>Class 8</b></div>
+<div class="card" onclick="openClass(9)"><b>Class 9</b></div>
+<div class="card" onclick="openClass(10)"><b>Class 10</b></div>
+<div class="card" onclick="openClass(11)"><b>Class 11</b></div>
+<div class="card" onclick="openClass(12)"><b>Class 12</b></div>
+</div>
+</div>
+<div class="panel" id="panel">
+<h2 id="panelTitle"></h2>
+<div id="moons"></div>
+<div id="chapters"></div>
+</div>
+<div class="modal" id="mcqModal">
+<div class="box">
+<h2>MCQ Test - 20 Q</h2>
+<p><span id="mcqSub"></span> | Pass = 15/20</p>
+<p><b id="scoreLive">Score: 0</b></p>
+<div class="prog"><i id="testProg" style="width:5%"></i></div>
+<h3 id="mcqQ"></h3>
+<div id="opts"></div>
+<button class="btn2" onclick="nextQ()">Next</button>
+<p id="mcqMsg"></p>
+</div>
+</div>
+<div class="modal" id="resultModal">
+<div class="box" style="text-align:center">
+<h2 id="resTitle"></h2>
+<p id="resText"></p>
+<div id="pdfArea"></div>
+<button class="btn" onclick="closeResult()">Continue</button>
+</div>
+</div>
+<div style="text-align:center;color:#666;padding:10px">ARISE STUDY | Made with love</div>
 <script>
-"use strict";
-const STORAGE_KEY="ariseStudyProgressV1";
-let curClass=5,curSub="",curCh=null,progress={},curQs=[],qIdx=0,score=0,selAns=-1;
-const $=id=>document.getElementById(id);
-function loadSaved(){
- try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");progress=data.progress||{};return data.name||""}
- catch(e){progress={};return ""}
-}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({name:$("uDisplay").textContent,progress}))}catch(e){alert("Could not save progress on this browser.")}}
-function getSubjects(cls){
- const data={
- 1:[["Maths",["Counting","Shapes","Addition"]],["English",["Alphabets","Words"]],["Hindi",["Varnmala","Shabd"]]],
- 2:[["Maths",["Numbers","Addition"]],["English",["Reading","Grammar"]],["Hindi",["Varnmala","Kahani"]]],
- 3:[["Maths",["Numbers","Multiplication"]],["English",["Grammar","Writing"]],["EVS",["Family","Food"]]],
- 4:[["Maths",["Numbers","Fractions"]],["English",["Grammar","Story"]],["EVS",["Plants","Animals"]]],
- 5:[["Maths",["Numbers","Fractions"]],["Science",["Plants","Animals"]],["English",["Grammar","Story"]],["Hindi",["Vyakaran","Nibandh"]]],
- 6:[["Maths",["Numbers","Fractions"]],["Science",["Food","Motion"]],["English",["Grammar","Writing"]],["Social Science",["History","Geography"]]],
- 7:[["Maths",["Integers","Algebra"]],["Science",["Nutrition","Heat"]],["English",["Grammar","Writing"]],["Social Science",["History","Geography"]]],
- 8:[["Maths",["Algebra","Geometry"]],["Science",["Force","Light"]],["English",["Grammar","Writing"]],["Social Science",["History","Geography"]]],
- 9:[["Maths",["Polynomials","Triangles"]],["Science",["Matter","Motion"]],["English",["Grammar","Writing"]],["Social Science",["History","Geography"]]],
- 10:[["Maths",["Trigonometry","Circles"]],["Science",["Light","Electricity"]],["English",["Grammar","Writing"]],["Social Science",["History","Geography"]]],
- 11:[["Physics",["Kinematics","Laws of Motion"]],["Chemistry",["Atomic Structure","Periodic Table"]],["Maths",["Sets","Trigonometry"]],["Biology",["Cell","Diversity"]]],
- 12:[["Physics",["Optics","Modern Physics"]],["Chemistry",["Solutions","Organic Chemistry"]],["Maths",["Calculus","Probability"]],["Biology",["Genetics","Ecology"]]]
- };
- return (data[cls]||[]).map(([n,chapters])=>({n,ch:chapters.map((t,i)=>({t,m:cls<=2?35:cls<=8?30:25}))}));
-}
-function keyFor(cls,sub,ch){return `${cls}_${sub}_${ch}`}
-function getMoonPct(cls,sub){
- const s=getSubjects(cls).find(x=>x.n===sub);if(!s)return 0;
- const total=s.ch.length,done=s.ch.filter(c=>progress[keyFor(cls,sub,c.t)]).length;
- return total?Math.round(done/total*100):0;
-}
-function updateStats(){
- let completed=Object.values(progress).filter(Boolean).length;
- $("totalStars").textContent=completed;$("pdfCount").textContent=completed;
- let all=0,done=0;
- for(let c=1;c<=12;c++)for(const s of getSubjects(c)){for(const ch of s.ch){all++;if(progress[keyFor(c,s.n,ch.t)])done++;}}
- $("moonPct").textContent=(all?Math.round(done/all*100):0)+"%";
-}
+var curClass=5;
+var curSub="";
+var curCh=null;
+var progress={};
+var stars=0;
+var pdfs=0;
+var curQs=[];
+var qIdx=0;
+var score=0;
+var selAns=-1;
 function doLogin(){
- const n=$("uName").value.trim()||"Student";
- $("uDisplay").textContent=n;$("userTop").textContent="👤 "+n;
- $("loginScreen").style.display="none";$("homeScreen").style.display="block";
- save();openClass(5);
+var n=document.getElementById("uName").value;
+if(!n){n="Sagar";}
+document.getElementById("loginScreen").style.display="none";
+document.getElementById("homeScreen").style.display="block";
+document.getElementById("uDisplay").innerText=n;
+document.getElementById("userTop").innerText="👤 "+n;
+openClass(5);
+}
+function getSubjects(cls){
+if(cls==1){
+return [
+{n:"Maths",ch:[{t:"Counting",m:30},{t:"Shapes",m:20},{t:"Addition",m:30}]},
+{n:"English",ch:[{t:"Alphabets",m:40},{t:"Words",m:35}]},
+{n:"Hindi",ch:[{t:"Varnmala",m:50},{t:"Shabd",m:50}]}
+];
+}
+if(cls==2){
+return [
+{n:"Maths",ch:[{t:"Numbers",m:35},{t:"Addition",m:35}]},
+{n:"English",ch:[{t:"Reading",m:40},{t:"Grammar",m:35}]},
+{n:"Hindi",ch:[{t:"Varnmala",m:50},{t:"Kahani",m:50}]}
+];
+}
+if(cls==3){
+return [
+{n:"Maths",ch:[{t:"Numbers",m:30},{t:"Multiplication",m:35}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Writing",m:25}]},
+{n:"EVS",ch:[{t:"Family",m:35},{t:"Food",m:35}]}
+];
+}
+if(cls==4){
+return [
+{n:"Maths",ch:[{t:"Numbers",m:30},{t:"Fractions",m:35}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Story",m:30}]},
+{n:"EVS",ch:[{t:"Plants",m:35},{t:"Animals",m:35}]}
+];
+}
+if(cls==5){
+return [
+{n:"Maths",ch:[{t:"Numbers",m:25},{t:"Fractions",m:30}]},
+{n:"Science",ch:[{t:"Plants",m:30},{t:"Animals",m:30}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Story",m:30}]},
+{n:"Hindi",ch:[{t:"Vyakaran",m:50},{t:"Nibandh",m:50}]}
+];
+}
+if(cls==6){
+return [
+{n:"Maths",ch:[{t:"Numbers",m:25},{t:"Fractions",m:25}]},
+{n:"Science",ch:[{t:"Food",m:25},{t:"Motion",m:25}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Writing",m:30}]},
+{n:"Social Science",ch:[{t:"History",m:35},{t:"Geography",m:35}]}
+];
+}
+if(cls==7){
+return [
+{n:"Maths",ch:[{t:"Integers",m:25},{t:"Algebra",m:25}]},
+{n:"Science",ch:[{t:"Nutrition",m:30},{t:"Heat",m:25}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Writing",m:30}]},
+{n:"Social Science",ch:[{t:"History",m:35},{t:"Geography",m:35}]}
+];
+}
+if(cls==8){
+return [
+{n:"Maths",ch:[{t:"Algebra",m:25},{t:"Geometry",m:25}]},
+{n:"Science",ch:[{t:"Force",m:25},{t:"Light",m:25}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Writing",m:30}]},
+{n:"Social Science",ch:[{t:"History",m:35},{t:"Geography",m:35}]}
+];
+}
+if(cls==9){
+return [
+{n:"Maths",ch:[{t:"Polynomials",m:15},{t:"Triangles",m:20}]},
+{n:"Science",ch:[{t:"Matter",m:25},{t:"Motion",m:25}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Writing",m:30}]},
+{n:"Social Science",ch:[{t:"History",m:25},{t:"Geography",m:25}]}
+];
+}
+if(cls==10){
+return [
+{n:"Maths",ch:[{t:"Trigonometry",m:20},{t:"Circles",m:15}]},
+{n:"Science",ch:[{t:"Light",m:25},{t:"Electricity",m:25}]},
+{n:"English",ch:[{t:"Grammar",m:40},{t:"Writing",m:30}]},
+{n:"Social Science",ch:[{t:"History",m:25},{t:"Geography",m:25}]}
+];
+}
+if(cls==11){
+return [
+{n:"Physics",ch:[{t:"Kinematics",m:30},{t:"Laws of Motion",m:25}]},
+{n:"Chemistry",ch:[{t:"Atomic Structure",m:30},{t:"Periodic Table",m:40}]},
+{n:"Maths",ch:[{t:"Sets",m:25},{t:"Trigonometry",m:35}]},
+{n:"Biology",ch:[{t:"Cell",m:35},{t:"Diversity",m:35}]}
+];
+}
+if(cls==12){
+return [
+{n:"Physics",ch:[{t:"Optics",m:25},{t:"Modern Physics",m:25}]},
+{n:"Chemistry",ch:[{t:"Solutions",m:25},{t:"Organic",m:25}]},
+{n:"Maths",ch:[{t:"Calculus",m:35},{t:"Probability",m:20}]},
+{n:"Biology",ch:[{t:"Genetics",m:35},{t:"Ecology",m:35}]}
+];
+}
+return [];
+}
+function getMoonPct(cls,sub){
+var subs=getSubjects(cls);
+var s=null;
+for(var i=0;i<subs.length;i++){
+if(subs[i].n==sub){s=subs[i];break;}
+}
+if(!s){return 0;}
+var total=0;
+var got=0;
+for(var j=0;j<s.ch.length;j++){
+total+=s.ch[j].m;
+if(progress[cls+"_"+sub+"_"+s.ch[j].t]){
+got+=s.ch[j].m;
+}
+}
+if(total==0){return 0;}
+return Math.round(got/total*100);
 }
 function openClass(cls){
- curClass=cls;$("panel").style.display="block";$("panelTitle").textContent=`Class ${cls} - Moons`;
- $("moons").innerHTML="";$("chapters").innerHTML="";
- for(const sub of getSubjects(cls)){
-  const pct=getMoonPct(cls,sub.n),icon=pct===100?"🌕":pct>0?"🌗":"🌙";
-  const card=document.createElement("div");card.className="moonCard";
-  const h=document.createElement("div");h.style.fontSize="36px";h.textContent=icon;
-  const title=document.createElement("h3");title.textContent=sub.n;
-  const prog=document.createElement("div");prog.className="prog";const bar=document.createElement("i");bar.style.width=pct+"%";prog.append(bar);
-  const small=document.createElement("small");small.textContent=pct+"% complete";
-  const btn=document.createElement("button");btn.className="btn";btn.textContent="Open Chapters";btn.onclick=()=>openChapters(sub.n);
-  card.append(h,title,prog,small,btn);$("moons").append(card);
- }
- updateStats();
+curClass=cls;
+var panel=document.getElementById("panel");
+panel.style.display="block";
+document.getElementById("panelTitle").innerText="Class "+cls+" - Moons";
+var mBox=document.getElementById("moons");
+mBox.innerHTML="";
+var subs=getSubjects(cls);
+for(var i=0;i<subs.length;i++){
+var sub=subs[i];
+var pct=getMoonPct(cls,sub.n);
+var icon="🌙";
+if(pct>=100){icon="🌕";}
+else if(pct>=40){icon="🌔";}
+else if(pct>0){icon="🌗";}
+var div=document.createElement("div");
+div.className="moonCard";
+div.innerHTML="<div style='font-size:40px'>"+icon+"</div><h3>"+sub.n+"</h3><div class='prog'><i style='width:"+pct+"%'></i></div><small>"+pct+"%</small><br><button class='btn' style='margin-top:8px' onclick=\"openChapters('"+sub.n+"')\">Open Chapters</button>";
+mBox.appendChild(div);
+}
+document.getElementById("chapters").innerHTML="";
 }
 function openChapters(subName){
- curSub=subName;const sub=getSubjects(curClass).find(s=>s.n===subName);if(!sub)return;
- const box=$("chapters");box.innerHTML="";
- const h=document.createElement("h3");h.textContent=subName+" - Chapters";box.append(h);
- for(const ch of sub.ch){
-  const row=document.createElement("div");row.className="ch";
-  const label=document.createElement("span");label.textContent=ch.t+" · "+ch.m+" marks"+(progress[keyFor(curClass,subName,ch.t)]?" ✓":"");
-  const btn=document.createElement("button");btn.textContent=progress[keyFor(curClass,subName,ch.t)]?"Retake MCQ":"20 MCQ";btn.onclick=()=>startTest(ch.t,ch.m);
-  row.append(label,btn);box.append(row);
- }
+curSub=subName;
+var subs=getSubjects(curClass);
+var sub=null;
+for(var i=0;i<subs.length;i++){
+if(subs[i].n==subName){sub=subs[i];break;}
 }
-const questionBank=[
- ["Photosynthesis mainly takes place in which part of a plant?","Leaf","Root","Stem","Flower",0],
- ["What is 2 + 2 × 3?","10","8","12","6",1],
- ["What is the capital of India?","Mumbai","New Delhi","Kolkata","Chennai",1],
- ["What is the approximate speed of light in vacuum?","3 × 10⁸ m/s","150 km/s","300 m/s","3 × 10⁶ m/s",0],
- ["What is the chemical formula of water?","H₂O","O₂","NaCl","CO₂",0],
- ["What is 5 × 7?","30","35","40","25",1],
- ["In which year was Mahatma Gandhi born?","1869","1947","1857","1900",0],
- ["How many angles does a triangle have?","2","3","4","5",1],
- ["Which is the chemical symbol for oxygen?","O","H","C","N",0],
- ["What is 100 − 45?","55","45","65","50",0],
- ["Which is the largest ocean?","Pacific","Arctic","Indian","Atlantic",0],
- ["Which planet is known as the Red Planet?","Mars","Venus","Jupiter","Mercury",0],
- ["What is 7 × 8?","54","56","48","64",1],
- ["Where is the Taj Mahal?","Agra","Delhi","Jaipur","Mumbai",0],
- ["Plants prepare food mainly by which process?","Photosynthesis","Respiration","Digestion","Transpiration",0],
- ["1 kilometre equals how many metres?","100","1000","10000","10",1],
- ["How many planets are in our Solar System?","7","8","9","10",1],
- ["Which gas do humans need for respiration?","Oxygen","Helium","Hydrogen","Neon",0],
- ["What is 12 + 15?","25","27","28","26",1],
- ["Which is the nearest star to Earth?","The Sun","Sirius","Polaris","Vega",0]
+if(!sub){return;}
+var box=document.getElementById("chapters");
+var html="<h3>"+subName+" - Chapters</h3>";
+for(var j=0;j<sub.ch.length;j++){
+var ch=sub.ch[j];
+var done=progress[curClass+"_"+subName+"_"+ch.t];
+html+="<div class='ch'><span>"+ch.t+" - "+ch.m+" Marks</span><button onclick=\"startTest('"+ch.t+"',"+ch.m+")\">20 MCQ</button></div>";
+}
+box.innerHTML=html;
+}
+function makeQs(chName){
+var base=[
+["Photosynthesis kaha hota hai?","Leaf","Root","Stem","Flower",0],
+["2 + 2 x 3 = ?","10","8","12","6",1],
+["India ki Capital?","Mumbai","New Delhi","Kolkata","Chennai",1],
+["Light ki speed?","3x10^8 m/s","150 km/s","300 m/s","3x10^6 m/s",0],
+["H2O kya hai?","Water","Oxygen","Salt","Acid",0],
+["5 x 7 = ?","30","35","40","25",1],
+["Gandhi ji ka janm kab?","1869","1947","1857","1900",0],
+["Triangle me kitne angles?","2","3","4","5",1],
+["Oxygen ka symbol?","O2","H2","CO2","N2",0],
+["100 - 45 = ?","55","45","65","50",0],
+["Pacific kaunsa ocean hai?","Sabse bada","Sabse chota","Dusra","Teesra",0],
+["Water ka formula?","H2O","CO2","O2","NaCl",0],
+["7 x 8 = ?","54","56","48","64",1],
+["Taj Mahal kaha hai?","Agra","Delhi","Jaipur","Mumbai",0],
+["Plant ko khana kaise milta hai?","Photosynthesis","Respiration","Digestion","Transpiration",0],
+["1 km = kitne meter?","100","1000","10000","10",1],
+["Solar System me kitne planets?","7","8","9","10",1],
+["Ganga kaha se nikalti hai?","Gangotri","Yamunotri","Badrinath","Kedarnath",0],
+["12 + 15 = ?","25","27","28","26",1],
+["Varnmala me kitne varn?","44","52","33","46",1]
 ];
-function makeQs(chName){return questionBank.map((q,i)=>({q:`${i+1}. ${chName}: ${q[0]}`,o:q.slice(1,5),a:q[5]}));}
+var out=[];
+for(var i=0;i<base.length;i++){
+out.push({q:(i+1)+". "+chName+" - "+base[i][0],o:[base[i][1],base[i][2],base[i][3],base[i][4]],a:base[i][5]});
+}
+return out;
+}
 function startTest(chName,marks){
- curCh={t:chName,m:marks};curQs=makeQs(chName);qIdx=0;score=0;selAns=-1;showQ();$("mcqModal").classList.add("show");
+curCh={t:chName,m:marks};
+curQs=makeQs(chName);
+qIdx=0;
+score=0;
+selAns=-1;
+showQ();
+document.getElementById("mcqModal").classList.add("show");
 }
 function showQ(){
- const q=curQs[qIdx];$("mcqSub").textContent=curSub+" - "+curCh.t;$("scoreLive").textContent="Score: "+score;
- $("questionCount").textContent=`Question ${qIdx+1}/20`;$("testProg").style.width=((qIdx+1)/20*100)+"%";$("mcqQ").textContent=q.q;
- $("opts").innerHTML="";selAns=-1;
- q.o.forEach((answer,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=answer;b.onclick=()=>{
-  document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");selAns=i;
- };$("opts").append(b);});
- $("mcqMsg").textContent="Choose one option, then press Next.";
+var q=curQs[qIdx];
+document.getElementById("mcqSub").innerText=curSub+" - "+curCh.t;
+document.getElementById("scoreLive").innerText="Score: "+score;
+document.getElementById("testProg").style.width=(qIdx/20*100)+"%";
+document.getElementById("mcqQ").innerText=q.q;
+var oBox=document.getElementById("opts");
+oBox.innerHTML="";
+selAns=-1;
+for(var i=0;i<q.o.length;i++){
+(function(idx){
+var b=document.createElement("button");
+b.className="opt";
+b.innerText=q.o[idx];
+b.onclick=function(){
+var all=document.querySelectorAll(".opt");
+for(var k=0;k<all.length;k++){
+all[k].classList.remove("sel");
+}
+b.classList.add("sel");
+selAns=idx;
+};
+oBox.appendChild(b);
+})(i);
+}
+document.getElementById("mcqMsg").innerText="Option chuno, fir Next dabao.";
 }
 function nextQ(){
- if(selAns<0){$("mcqMsg").textContent="Please choose an option first.";return;}
- if(selAns===curQs[qIdx].a)score++;qIdx++;
- if(qIdx<curQs.length)showQ();else finishTest();
+if(selAns==-1){
+document.getElementById("mcqMsg").innerText="Pehle option chuno!";
+return;
+}
+if(selAns==curQs[qIdx].a){score++;}
+qIdx++;
+if(qIdx<20){showQ();}
+else{finishTest();}
 }
 function finishTest(){
- $("mcqModal").classList.remove("show");const pass=score>=15;$("resultModal").classList.add("show");
- if(pass){
-  const key=keyFor(curClass,curSub,curCh.t),wasDone=!!progress[key];progress[key]=true;save();updateStats();
-  $("resTitle").textContent="PASS! "+score+"/20";
-  $("resText").textContent=curSub+" - "+curCh.t+" completed! "+(wasDone?"Your progress was already saved.":"A star has been added to your progress.");
-  $("pdfArea").innerHTML='<a class="pdf" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Textbooks / PDFs ↗</a>';
- }else{
-  $("resTitle").textContent="TRY AGAIN · "+score+"/20";
-  $("resText").textContent="You need at least 15 correct answers to pass. Review the topic and try again.";
-  $("pdfArea").textContent="Pass the quiz to mark this chapter complete.";
- }
+document.getElementById("mcqModal").classList.remove("show");
+var pass=score>=15;
+var pctBefore=getMoonPct(curClass,curSub);
+var res=document.getElementById("resultModal");
+res.classList.add("show");
+if(pass){
+var key=curClass+"_"+curSub+"_"+curCh.t;
+var already=progress[key];
+progress[key]=true;
+if(!already){
+stars++;
+pdfs++;
+document.getElementById("totalStars").innerText=stars;
+document.getElementById("pdfCount").innerText=pdfs;
 }
-function closeResult(){$("resultModal").classList.remove("show");openClass(curClass);openChapters(curSub);}
-function resetProgress(){
- if(confirm("Reset all saved chapter progress on this device? This cannot be undone.")){
-  progress={};save();openClass(curClass);if(curSub)openChapters(curSub);
- }
+var newPct=getMoonPct(curClass,curSub);
+document.getElementById("moonPct").innerText=newPct+"%";
+document.getElementById("resTitle").innerText="PASS! "+score+"/20";
+document.getElementById("resText").innerText=curSub+" - "+curCh.t+" complete! Moon "+pctBefore+"% se "+newPct+"% ho gaya!";
+document.getElementById("pdfArea").innerHTML="<a href='https://ncert.nic.in/textbook.php' target='_blank' style='background:#22C55E;color:#000;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;display:inline-block'>Download CBSE PDF</a>";
 }
-$("loginBtn").addEventListener("click",doLogin);
-$("uName").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
-$("nextBtn").addEventListener("click",nextQ);
-$("continueBtn").addEventListener("click",closeResult);
-$("backBtn").addEventListener("click",()=>$("panel").style.display="none");
-$("resetBtn").addEventListener("click",resetProgress);
-$("quitBtn").addEventListener("click",()=>{if(confirm("Exit this test? Your current attempt will not be saved."))$("mcqModal").classList.remove("show")});
-const savedName=loadSaved();
-if(savedName){$("uName").value=savedName;doLogin();}
+else{
+document.getElementById("resTitle").innerText="FAIL - "+score+"/20";
+document.getElementById("resText").innerText="Pass ke liye 15 chahiye tha. Dobara try karo!";
+document.getElementById("pdfArea").innerHTML="PDF tabhi milega jab PASS hoge!";
+}
+}
+function closeResult(){
+document.getElementById("resultModal").classList.remove("show");
+openClass(curClass);
+openChapters(curSub);
+}
 </script>
 </body>
 </html>
